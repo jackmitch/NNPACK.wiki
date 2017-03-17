@@ -1,27 +1,28 @@
-X86_64 | ARM
 ----------------
-nnp_sdotxf1__avx2 | nnp_sdotxf1__neon
-nnp_sdotxf2__avx2 | nnp_sdotxf2__neon
-nnp_sdotxf3__avx2 | nnp_sdotxf3__neon
-nnp_sdotxf4__avx2 | nnp_sdotxf4__neon
-nnp_sdotxf5__avx2 | nnp_sdotxf5__neon
-nnp_sdotxf6__avx2 | nnp_sdotxf6__neon
-nnp_sdotxf7__avx2 | nnp_sdotxf7__neon
-nnp_sdotxf8__avx2 | nnp_sdotxf8__neon
-------------------
-nnp_shdotxf1__avx2 | nnp_shdotxf1__psimd
-nnp_shdotxf2__avx2 | nnp_shdotxf2__psimd
-nnp_shdotxf3__avx2 | nnp_shdotxf3__psimd
-nnp_shdotxf4__avx2 | nnp_shdotxf4__psimd
-nnp_shdotxf5__avx2 | nnp_shdotxf5__psimd
-nnp_shdotxf6__avx2 | nnp_shdotxf6__psimd
-nnp_shdotxf7__avx2 | nnp_shdotxf7__psimd
-nnp_shdotxf8__avx2 | nnp_shdotxf8__psimd
+| X86_64 | ARM |
+--------|--------
+| nnp_sdotxf1__avx2 | nnp_sdotxf1__neon |
+| nnp_sdotxf2__avx2 | nnp_sdotxf2__neon |
+| nnp_sdotxf3__avx2 | nnp_sdotxf3__neon |
+| nnp_sdotxf4__avx2 | nnp_sdotxf4__neon |
+| nnp_sdotxf5__avx2 | nnp_sdotxf5__neon |
+| nnp_sdotxf6__avx2 | nnp_sdotxf6__neon |
+| nnp_sdotxf7__avx2 | nnp_sdotxf7__neon |
+| nnp_sdotxf8__avx2 | nnp_sdotxf8__neon |
+|nnp_shdotxf1__avx2 | nnp_shdotxf1__psimd|
+|nnp_shdotxf2__avx2 | nnp_shdotxf2__psimd|
+|nnp_shdotxf3__avx2 | nnp_shdotxf3__psimd|
+|nnp_shdotxf4__avx2 | nnp_shdotxf4__psimd|
+|nnp_shdotxf5__avx2 | nnp_shdotxf5__psimd|
+|nnp_shdotxf6__avx2 | nnp_shdotxf6__psimd|
+|nnp_shdotxf7__avx2 | nnp_shdotxf7__psimd|
+|nnp_shdotxf8__avx2 | nnp_shdotxf8__psimd|
 
 X86_64
 ------------------
-
+<pre>
 nnp_hwinfo.simd_width = 8;
+
 nnp_hwinfo.transforms.fft8x8_with_offset_and_store = nnp_fft8x8_with_offset_and_store__avx2;
 nnp_hwinfo.transforms.fft8x8_with_offset_and_stream = nnp_fft8x8_with_offset_and_stream__avx2;
 nnp_hwinfo.transforms.ifft8x8_with_offset = nnp_ifft8x8_with_offset__avx2;
@@ -85,10 +86,11 @@ nnp_hwinfo.cxgemm = (struct cxgemm) {
 .s4cX_conjb_transc_upto_mr_x_nr = nnp_s4c6gemm_conjb_transc_upto_2x2__fma3,
 .cX_conjb_transc_only_mr_x_nr = nnp_c8gemm_conjb_transc_only_2x2__fma3,
 .cX_conjb_transc_upto_mr_x_nr = nnp_c8gemm_conjb_transc_upto_2x2__fma3,
+</pre>
 
 ARM
 ---------------
-
+<pre>
 nnp_hwinfo.simd_width = 4;
 
 nnp_hwinfo.transforms.fft8x8_with_offset_and_store = nnp_fft8x8_with_offset__psimd;
@@ -156,4 +158,4 @@ nnp_hwinfo.cxgemm = (struct cxgemm) {
 .cX_conjb_transc_upto_mr_x_nr = nnp_c4gemm_conjb_transc_upto_2x2__neon,
 };
 
-                        
+</pre>
